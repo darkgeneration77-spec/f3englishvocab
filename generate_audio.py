@@ -14,4 +14,5 @@ async def main():
             except Exception:
                 if attempt==3: raise
                 await asyncio.sleep(3*(attempt+1))
+pathlib.Path('audio-map.json').write_text(json.dumps({w: hashlib.sha256(w.encode()).hexdigest() for w in words}, ensure_ascii=False), encoding='utf-8')
 asyncio.run(main())
